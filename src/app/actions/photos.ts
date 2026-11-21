@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/utils/supabase/server'
+import { getAuthenticatedClient, UNAUTHORIZED_MESSAGE } from '@/utils/supabase/auth'
 import { revalidatePath } from 'next/cache'
 
 export async function getPhotos() {
@@ -33,7 +34,10 @@ export async function uploadPhoto(formData: FormData) {
     throw new Error('Le fichier et la catégorie sont requis')
   }
 
-  const supabase = await createClient()
+  const supabase = await getAuthenticatedClient()
+  if (!supabase) {
+    throw new Error(UNAUTHORIZED_MESSAGE)
+  }
   
   for (const file of files) {
     if (file.size === 0) continue
@@ -76,7 +80,10 @@ export async function uploadPhoto(formData: FormData) {
 }
 
 export async function deletePhoto(id: string, fileUrl: string) {
-  const supabase = await createClient()
+  const supabase = await getAuthenticatedClient()
+  if (!supabase) {
+    throw new Error(UNAUTHORIZED_MESSAGE)
+  }
   
   // 1. Delete record from database
   const { error: dbError } = await supabase.from('photos').delete().eq('id', id)

@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/utils/supabase/server'
+import { getAuthenticatedClient, UNAUTHORIZED_MESSAGE } from '@/utils/supabase/auth'
 import { revalidatePath } from 'next/cache'
 
 export async function getCategories() {
@@ -24,7 +25,10 @@ export async function createCategory(formData: FormData) {
     throw new Error('Le nom de la catégorie est requis')
   }
 
-  const supabase = await createClient()
+  const supabase = await getAuthenticatedClient()
+  if (!supabase) {
+    throw new Error(UNAUTHORIZED_MESSAGE)
+  }
   const { error } = await supabase.from('categories').insert({ nom })
 
   if (error) {
@@ -36,7 +40,10 @@ export async function createCategory(formData: FormData) {
 }
 
 export async function deleteCategory(id: string) {
-  const supabase = await createClient()
+  const supabase = await getAuthenticatedClient()
+  if (!supabase) {
+    throw new Error(UNAUTHORIZED_MESSAGE)
+  }
 
   // 1. Récupérer toutes les photos associées à cette catégorie
   const { data: photos, error: fetchError } = await supabase

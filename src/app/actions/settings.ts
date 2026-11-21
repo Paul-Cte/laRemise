@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/utils/supabase/server'
+import { getAuthenticatedClient, UNAUTHORIZED_MESSAGE } from '@/utils/supabase/auth'
 
 export async function getSetting(key: string) {
   const supabase = await createClient()
@@ -20,7 +21,10 @@ export async function getSetting(key: string) {
 }
 
 export async function updateSetting(key: string, value: string) {
-  const supabase = await createClient()
+  const supabase = await getAuthenticatedClient()
+  if (!supabase) {
+    return { error: UNAUTHORIZED_MESSAGE }
+  }
 
   const { data: existing } = await supabase
     .from('settings')

@@ -1,6 +1,6 @@
 'use server'
 
-import { createClient } from '@/utils/supabase/server'
+import { getAuthenticatedClient, UNAUTHORIZED_MESSAGE } from '@/utils/supabase/auth'
 
 export async function uploadImageToStorage(formData: FormData): Promise<{ url?: string; error?: string }> {
   const file = formData.get('file') as File | null;
@@ -9,7 +9,10 @@ export async function uploadImageToStorage(formData: FormData): Promise<{ url?: 
     return { error: 'Aucun fichier fourni' };
   }
 
-  const supabase = await createClient()
+  const supabase = await getAuthenticatedClient()
+  if (!supabase) {
+    return { error: UNAUTHORIZED_MESSAGE };
+  }
   
   const fileExt = file.name.split('.').pop()
   const fileName = `${Math.random().toString(36).substring(2, 15)}_${Date.now()}.${fileExt}`

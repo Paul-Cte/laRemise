@@ -9,6 +9,7 @@ import HeroSettingsForm from './HeroSettingsForm'
 import ContactSettingsForm from './ContactSettingsForm'
 import ActivitiesSettingsForm from './ActivitiesSettingsForm'
 import TimelineSettingsForm from './TimelineSettingsForm'
+import CalendarSettingsForm from './CalendarSettingsForm'
 import Link from 'next/link'
 
 export default async function AdminDashboard(props: { searchParams: Promise<{ tab?: string }> }) {
@@ -22,6 +23,7 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
   const heroImage = await getSetting('hero_image')
   const contactPhone = await getSetting('contact_phone') || ''
   const contactEmail = await getSetting('contact_email') || ''
+  const icalUrl = await getSetting('ical_url') || ''
   
   const activitiesDataRaw = await getSetting('activities_data')
   let activitiesData = [
@@ -64,7 +66,8 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
   const tabs = [
     { id: 'accueil', label: 'Accueil & Contact', icon: '🏠' },
     { id: 'activites', label: 'Activités & Frise', icon: '⛰️' },
-    { id: 'galerie', label: 'Galerie', icon: '📸' }
+    { id: 'galerie', label: 'Galerie', icon: '📸' },
+    { id: 'calendrier', label: 'Calendrier', icon: '📅' }
   ];
 
   return (
@@ -141,6 +144,21 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
           )}
 
           {/* TAB: ACTIVITÉS */}
+          {/* TAB: CALENDRIER */}
+          {currentTab === 'calendrier' && (
+            <div className="max-w-2xl mx-auto">
+              <section className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_8px_30px_rgb(123,121,71,0.1)] transition-shadow duration-500">
+                <h2 className="text-xl font-bold mb-6 text-gray-800 flex items-center gap-2">
+                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5 text-[#7B7947]">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
+                  </svg>
+                  Calendrier des réservations
+                </h2>
+                <CalendarSettingsForm icalUrl={icalUrl} />
+              </section>
+            </div>
+          )}
+
           {currentTab === 'activites' && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <section className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_8px_30px_rgb(123,121,71,0.1)] transition-shadow duration-500">

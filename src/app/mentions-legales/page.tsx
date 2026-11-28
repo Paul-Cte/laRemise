@@ -26,18 +26,21 @@ export default function MentionsLegales() {
             <h2 className="text-2xl font-bold text-primary mb-4">1. Éditeur du site</h2>
             <p>
               Le présent site "La Remise" est édité par :<br />
-              <strong>Cindy et Guillaume LESBROS (GAEC de la Beoux)</strong><br />
+              <strong>Guillaume LESBROS, Entrepreneur individuel (EI)</strong><br />
+              Activité : Location de logements (NAF 6820A)<br />
               Adresse : 665 Route du Devoluy, 05400 Montmaur, France<br />
               Téléphone : +33 6 72 56 24 64<br />
               Email : cindy@gmail.com<br />
-              SIRET : 513 089 227 00013
+              SIREN : 897 646 741<br />
+              SIRET : 897 646 741 00016<br />
+              N° de TVA intracommunautaire : FR45897646741
             </p>
           </section>
 
           <section>
             <h2 className="text-2xl font-bold text-primary mb-4">2. Directeur de la publication</h2>
             <p>
-              Le directeur de la publication du site internet est <strong>Cindy et Guillaume LESBROS</strong>.
+              Le directeur de la publication du site internet est <strong>Guillaume LESBROS</strong>.
             </p>
           </section>
 

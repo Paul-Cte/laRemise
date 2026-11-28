@@ -2,7 +2,7 @@ export default function Banner() {
     return (
         <div className="w-full overflow-x-hidden py-10 mt-16 relative z-20 flex flex-col justify-center">
             {/* Conteneur de la bannière inclinée */}
-            <div className="w-[110%] -ml-[5%] rotate-2 bg-[#d9daeb] border-y-[3px] border-[#7f7e9f] py-4 relative shadow-md overflow-hidden">
+            <div className="w-[110%] -ml-[5%] rotate-2 bg-[#DDD7BE] border-y-[3px] border-[#7B7947] py-4 relative shadow-md overflow-hidden">
                 
                 {/* Zone défilante */}
                 <div className="flex whitespace-nowrap animate-scroll w-max">

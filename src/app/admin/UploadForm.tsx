@@ -19,7 +19,7 @@ export default function UploadForm({ categories }: { categories: any[] }) {
 
       className="flex flex-col gap-5 relative z-10"
     >
-      <div className={`group relative border-2 border-dashed rounded-2xl p-6 text-center transition-colors duration-300 ${fileNames && fileNames.length > 0 ? 'border-[#7e7ea8] bg-[#f5f5f5]' : 'border-gray-200 hover:border-[#7e7ea8] bg-gray-50/50 hover:bg-[#f5f5f5]/80'}`}>
+      <div className={`group relative border-2 border-dashed rounded-2xl p-6 text-center transition-colors duration-300 ${fileNames && fileNames.length > 0 ? 'border-[#7B7947] bg-[#f5f5f5]' : 'border-gray-200 hover:border-[#7B7947] bg-gray-50/50 hover:bg-[#f5f5f5]/80'}`}>
         <input 
           type="file" 
           id="file" 
@@ -37,7 +37,7 @@ export default function UploadForm({ categories }: { categories: any[] }) {
           className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
         />
         <div className="flex flex-col items-center justify-center gap-2 pointer-events-none">
-          <div className={`h-10 w-10 rounded-full flex items-center justify-center transition-transform duration-300 shadow-sm ${fileNames && fileNames.length > 0 ? 'bg-[#7e7ea8] text-white scale-110' : 'bg-white text-[#7e7ea8] group-hover:scale-110'}`}>
+          <div className={`h-10 w-10 rounded-full flex items-center justify-center transition-transform duration-300 shadow-sm ${fileNames && fileNames.length > 0 ? 'bg-[#7B7947] text-white scale-110' : 'bg-white text-[#7B7947] group-hover:scale-110'}`}>
             {fileNames && fileNames.length > 0 ? (
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor" className="w-5 h-5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
@@ -48,7 +48,7 @@ export default function UploadForm({ categories }: { categories: any[] }) {
               </svg>
             )}
           </div>
-          <span className={`text-sm font-semibold transition-colors ${fileNames && fileNames.length > 0 ? 'text-[#7e7ea8]' : 'text-gray-600 group-hover:text-[#7e7ea8]'}`}>
+          <span className={`text-sm font-semibold transition-colors ${fileNames && fileNames.length > 0 ? 'text-[#7B7947]' : 'text-gray-600 group-hover:text-[#7B7947]'}`}>
             {fileNames && fileNames.length > 0 
               ? (fileNames.length === 1 ? fileNames[0] : `${fileNames.length} fichiers sélectionnés`) 
               : 'Glissez ou cliquez ici'}
@@ -63,7 +63,7 @@ export default function UploadForm({ categories }: { categories: any[] }) {
           name="category_id" 
           required
           defaultValue=""
-          className="w-full appearance-none bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8]/50 focus:border-[#7e7ea8] transition-all font-medium shadow-inner"
+          className="w-full appearance-none bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-[#7B7947]/50 focus:border-[#7B7947] transition-all font-medium shadow-inner"
         >
           <option value="" disabled>Sélectionner une catégorie...</option>
           {categories.map(cat => (
@@ -81,13 +81,13 @@ export default function UploadForm({ categories }: { categories: any[] }) {
           id="texte_alternatif" 
           name="texte_alternatif" 
           placeholder="Texte alternatif (SEO)..."
-          className="w-full bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8]/50 focus:border-[#7e7ea8] transition-all font-medium placeholder-gray-400 shadow-inner"
+          className="w-full bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3.5 focus:outline-none focus:ring-2 focus:ring-[#7B7947]/50 focus:border-[#7B7947] transition-all font-medium placeholder-gray-400 shadow-inner"
         />
       </div>
 
       <SubmitButton 
         loadingText="Publication en cours..."
-        className="mt-2 w-full bg-gradient-to-r from-[#7e7ea8] to-[#9a9ac1] hover:from-[#6b6b93] hover:to-[#7e7ea8] text-white shadow-lg shadow-[#7e7ea8]/30 hover:shadow-[#7e7ea8]/50 font-bold py-3.5 rounded-xl transition-all duration-300 active:scale-[0.98]"
+        className="mt-2 w-full bg-gradient-to-r from-[#7B7947] to-[#99976A] hover:from-[#6A6839] hover:to-[#7B7947] text-white shadow-lg shadow-[#7B7947]/30 hover:shadow-[#7B7947]/50 font-bold py-3.5 rounded-xl transition-all duration-300 active:scale-[0.98]"
       >
         {fileNames && fileNames.length > 1 ? `Publier les ${fileNames.length} images` : "Publier l'image"}
       </SubmitButton>

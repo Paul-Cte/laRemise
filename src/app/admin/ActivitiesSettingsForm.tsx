@@ -69,7 +69,7 @@ export default function ActivitiesSettingsForm({ activitiesData }: { activitiesD
                 type="text" 
                 value={activity.title}
                 onChange={(e) => handleUpdate(index, 'title', e.target.value)}
-                className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8]/50 transition-all"
+                className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7B7947]/50 transition-all"
               />
             </div>
             <div>
@@ -78,7 +78,7 @@ export default function ActivitiesSettingsForm({ activitiesData }: { activitiesD
                 value={activity.description}
                 onChange={(e) => handleUpdate(index, 'description', e.target.value)}
                 rows={2}
-                className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8]/50 transition-all"
+                className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7B7947]/50 transition-all"
               />
             </div>
             <div>
@@ -89,7 +89,7 @@ export default function ActivitiesSettingsForm({ activitiesData }: { activitiesD
                   value={activity.image}
                   onChange={(e) => handleUpdate(index, 'image', e.target.value)}
                   placeholder="URL de l'image"
-                  className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8]/50 transition-all"
+                  className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7B7947]/50 transition-all"
                 />
                 <div className="relative">
                   <input
@@ -112,7 +112,7 @@ export default function ActivitiesSettingsForm({ activitiesData }: { activitiesD
       <button 
         type="submit"
         disabled={isPending}
-        className="w-full bg-[#cccce8] hover:bg-[#7e7ea8] text-gray-800 hover:text-white px-5 py-3 rounded-xl font-bold transition-colors duration-300 shadow-sm disabled:opacity-50 mt-4"
+        className="w-full bg-[#CBC3A2] hover:bg-[#7B7947] text-gray-800 hover:text-white px-5 py-3 rounded-xl font-bold transition-colors duration-300 shadow-sm disabled:opacity-50 mt-4"
       >
         {isPending ? 'Enregistrement...' : 'Enregistrer les activités'}
       </button>

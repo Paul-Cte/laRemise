@@ -12,7 +12,7 @@ const AccordionItem = ({ title, isOpen, onClick, children }: any) => {
       <button
         onClick={onClick}
         className={`cursor-pointer w-full flex justify-between items-center py-4 px-6 text-left font-bold transition-colors ${
-          isOpen ? 'bg-[#d6d6e6] text-black' : 'bg-white/10 text-white hover:bg-white/20'
+          isOpen ? 'bg-[#DDD7BE] text-black' : 'bg-white/10 text-white hover:bg-white/20'
         }`}
       >
         <span className="uppercase tracking-wider text-sm">{title}</span>

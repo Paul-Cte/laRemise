@@ -25,7 +25,7 @@ export default function LoginPage() {
               id="email" 
               name="email" 
               required 
-              className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8] focus:border-transparent transition-colors"
+              className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#7B7947] focus:border-transparent transition-colors"
             />
           </div>
           <div className="flex flex-col gap-2">
@@ -35,13 +35,13 @@ export default function LoginPage() {
               id="password" 
               name="password" 
               required 
-              className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8] focus:border-transparent transition-colors"
+              className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#7B7947] focus:border-transparent transition-colors"
             />
           </div>
           <button 
             type="submit" 
             disabled={isPending}
-            className="mt-2 bg-[#7e7ea8] hover:bg-[#cccce8] text-white hover:text-black font-semibold py-2.5 rounded-lg transition-colors shadow-sm disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+            className="mt-2 bg-[#7B7947] hover:bg-[#CBC3A2] text-white hover:text-black font-semibold py-2.5 rounded-lg transition-colors shadow-sm disabled:opacity-70 disabled:cursor-not-allowed flex items-center justify-center gap-2"
           >
             {isPending ? (
               <>

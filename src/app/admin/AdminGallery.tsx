@@ -23,7 +23,7 @@ export default function AdminGallery({ photos, categories }: { photos: any[], ca
         <div className="flex flex-wrap gap-2">
           <button 
             onClick={() => setSelectedCategory('all')}
-            className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${selectedCategory === 'all' ? 'bg-[#7e7ea8] text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+            className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${selectedCategory === 'all' ? 'bg-[#7B7947] text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
           >
             Toutes
           </button>
@@ -31,7 +31,7 @@ export default function AdminGallery({ photos, categories }: { photos: any[], ca
             <button 
               key={cat.id}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${selectedCategory === cat.id ? 'bg-[#7e7ea8] text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
+              className={`px-4 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${selectedCategory === cat.id ? 'bg-[#7B7947] text-white shadow-md' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'}`}
             >
               {cat.nom}
             </button>
@@ -66,7 +66,7 @@ export default function AdminGallery({ photos, categories }: { photos: any[], ca
               </div>
               
               <div className="transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
-                <span className="inline-block px-3 py-1 rounded-full bg-[#cccce8] text-[#7e7ea8] text-xs font-bold shadow-sm mb-1">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#CBC3A2] text-[#7B7947] text-xs font-bold shadow-sm mb-1">
                   {photo.categories?.nom}
                 </span>
                 {photo.texte_alternatif && (

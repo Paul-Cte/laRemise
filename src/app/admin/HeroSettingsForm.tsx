@@ -60,7 +60,7 @@ export default function HeroSettingsForm({ currentImage }: { currentImage: strin
             onChange={(e) => setUrl(e.target.value)}
             placeholder="https://..." 
             required 
-            className="w-full bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8]/50 focus:border-[#7e7ea8] transition-all"
+            className="w-full bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7B7947]/50 focus:border-[#7B7947] transition-all"
           />
           <div className="relative mt-1">
             <input
@@ -86,7 +86,7 @@ export default function HeroSettingsForm({ currentImage }: { currentImage: strin
       <button 
         type="submit"
         disabled={loading}
-        className="w-full bg-[#cccce8] hover:bg-[#7e7ea8] text-gray-800 hover:text-white px-5 py-3 rounded-xl font-bold transition-colors duration-300 disabled:opacity-50"
+        className="w-full bg-[#CBC3A2] hover:bg-[#7B7947] text-gray-800 hover:text-white px-5 py-3 rounded-xl font-bold transition-colors duration-300 disabled:opacity-50"
       >
         {loading ? 'Enregistrement...' : 'Enregistrer'}
       </button>

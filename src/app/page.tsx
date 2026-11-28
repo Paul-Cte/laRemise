@@ -86,9 +86,9 @@ export default async function Home() {
 
         <Banner />
 
-        <div className="w-full bg-primary relative z-10 -mt-24 pt-32 pb-10">
+        <div className="w-full bg-primary-dark relative z-10 -mt-24 pt-32 pb-10">
           <section className="w-full max-w-7xl mx-auto p-4" id="hebergement">
-              <Title text="HÉBERGEMENT" />
+              <Title text="HÉBERGEMENT" tone="light" />
               <HebergementAccordion categories={categories} photos={photos} />
           </section>
         </div>

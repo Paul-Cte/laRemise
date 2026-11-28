@@ -83,7 +83,7 @@ export default function ActivitiesSection({ activities = defaultActivitiesData }
       </div>
 
       {/* Version PC : Image de fond interactive */}
-      <div className="hidden md:block relative w-full aspect-[21/9] rounded-[3rem] border-4 border-[#5a597a] overflow-hidden shadow-xl bg-gray-200">
+      <div className="hidden md:block relative w-full aspect-[21/9] rounded-[3rem] border-4 border-[#5C5A33] overflow-hidden shadow-xl bg-gray-200">
         
         {/* Images d'arrière-plan avec Cross-fade */}
         {activities.map((activity) => (
@@ -113,20 +113,20 @@ export default function ActivitiesSection({ activities = defaultActivitiesData }
                 onClick={() => setActiveActivity(activity.id)} 
                 className={`
                   text-left transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] overflow-hidden
-                  border-[3px] border-[#72719c] bg-[#c8c7eb]/90 backdrop-blur-sm shadow-lg
+                  border-[3px] border-[#6E6C3F] bg-[#CBC3A2]/90 backdrop-blur-sm shadow-lg
                   flex-1 w-full cursor-pointer rounded-[2rem]
-                  ${isActive ? 'p-6' : 'py-3 px-6 hover:bg-[#d6d5f2]'}
+                  ${isActive ? 'p-6' : 'py-3 px-6 hover:bg-[#DDD7BE]'}
                 `}
               >
                 <div className="flex w-full justify-between items-center">
                   <h3 
-                    className={`text-[#5a597a] font-bold transition-all duration-300 font-tangerine ${isActive ? 'text-4xl' : 'text-3xl'}`}
+                    className={`text-[#5C5A33] font-bold transition-all duration-300 font-tangerine ${isActive ? 'text-4xl' : 'text-3xl'}`}
                   >
                     {activity.title}
                   </h3>
                   
                   {/* Icône appareil photo avec transition fluide */}
-                  <div className={`text-[#5a597a] transition-all duration-300 overflow-hidden flex items-center justify-end ${isActive ? 'max-w-0 opacity-0' : 'max-w-[30px] opacity-100'}`}>
+                  <div className={`text-[#5C5A33] transition-all duration-300 overflow-hidden flex items-center justify-end ${isActive ? 'max-w-0 opacity-0' : 'max-w-[30px] opacity-100'}`}>
                     <CameraIcon />
                   </div>
                 </div>

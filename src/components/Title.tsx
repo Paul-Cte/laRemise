@@ -1,16 +1,18 @@
 interface TitleProps {
   text: string;
   as?: 'h2' | 'span';
+  /** 'light' : titre blanc, pour les sections sur fond sombre */
+  tone?: 'dark' | 'light';
 }
 
-export default function Title({ text, as = 'h2' }: TitleProps) {
+export default function Title({ text, as = 'h2', tone = 'dark' }: TitleProps) {
   const Component = as;
 
   return (
     <div className="relative inline-flex items-center justify-center py-10 overflow-hidden">
       {/* Grand texte en arrière-plan (H2 pour les sections, span pour la navigation) */}
       <Component 
-        className="text-[clamp(1.5rem,9vw,3rem)] md:text-7xl font-bold text-black uppercase tracking-tight select-none whitespace-nowrap"
+        className={`text-[clamp(1.5rem,9vw,3rem)] md:text-7xl font-bold ${tone === 'light' ? 'text-white' : 'text-black'} uppercase tracking-tight select-none whitespace-nowrap`}
       >
         {text}
       </Component>

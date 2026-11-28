@@ -49,7 +49,7 @@ export default function TimelineSettingsForm({ timelineData }: { timelineData: T
                   type="text" 
                   value={item.time || ''}
                   onChange={(e) => handleUpdate(index, 'time', e.target.value)}
-                  className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8]/50 transition-all"
+                  className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7B7947]/50 transition-all"
                 />
               </div>
               <div>
@@ -57,7 +57,7 @@ export default function TimelineSettingsForm({ timelineData }: { timelineData: T
                 <select 
                   value={item.position}
                   onChange={(e) => handleUpdate(index, 'position', e.target.value)}
-                  className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8]/50 transition-all"
+                  className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7B7947]/50 transition-all"
                 >
                   <option value="top">Haut</option>
                   <option value="bottom">Bas</option>
@@ -70,7 +70,7 @@ export default function TimelineSettingsForm({ timelineData }: { timelineData: T
                 value={item.description || ''}
                 onChange={(e) => handleUpdate(index, 'description', e.target.value)}
                 rows={2}
-                className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8]/50 transition-all"
+                className="w-full bg-white border border-gray-200 text-gray-700 text-sm rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[#7B7947]/50 transition-all"
               />
             </div>
           </div>
@@ -80,7 +80,7 @@ export default function TimelineSettingsForm({ timelineData }: { timelineData: T
       <button 
         type="submit"
         disabled={isPending}
-        className="w-full bg-[#cccce8] hover:bg-[#7e7ea8] text-gray-800 hover:text-white px-5 py-3 rounded-xl font-bold transition-colors duration-300 shadow-sm disabled:opacity-50 mt-4"
+        className="w-full bg-[#CBC3A2] hover:bg-[#7B7947] text-gray-800 hover:text-white px-5 py-3 rounded-xl font-bold transition-colors duration-300 shadow-sm disabled:opacity-50 mt-4"
       >
         {isPending ? 'Enregistrement...' : 'Enregistrer la frise'}
       </button>

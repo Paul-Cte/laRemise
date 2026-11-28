@@ -32,7 +32,7 @@ export default function ContactSettingsForm({ phone, email }: { phone: string; e
           value={currentPhone}
           onChange={(e) => setCurrentPhone(e.target.value)}
           placeholder="Ex: 01 23 45 67 89"
-          className="w-full bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8]/50 focus:border-[#7e7ea8] transition-all font-medium"
+          className="w-full bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7B7947]/50 focus:border-[#7B7947] transition-all font-medium"
         />
       </div>
       <div>
@@ -42,14 +42,14 @@ export default function ContactSettingsForm({ phone, email }: { phone: string; e
           value={currentEmail}
           onChange={(e) => setCurrentEmail(e.target.value)}
           placeholder="Ex: contact@domaine.fr"
-          className="w-full bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7e7ea8]/50 focus:border-[#7e7ea8] transition-all font-medium"
+          className="w-full bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#7B7947]/50 focus:border-[#7B7947] transition-all font-medium"
         />
       </div>
       
       <button 
         type="submit"
         disabled={isPending}
-        className="w-full bg-[#cccce8] hover:bg-[#7e7ea8] text-gray-800 hover:text-white px-5 py-3 rounded-xl font-bold transition-colors duration-300 shadow-sm disabled:opacity-50"
+        className="w-full bg-[#CBC3A2] hover:bg-[#7B7947] text-gray-800 hover:text-white px-5 py-3 rounded-xl font-bold transition-colors duration-300 shadow-sm disabled:opacity-50"
       >
         {isPending ? 'Enregistrement...' : 'Enregistrer'}
       </button>

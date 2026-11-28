@@ -3,8 +3,9 @@
 :root {
   --background: #f5f5f5;
   --foreground: #000000;
-  --color-primary: #7e7ea8;
-  --color-secondary: #cccce8;
+  --color-primary: #7B7947;
+  --color-secondary: #CBC3A2;
+  --color-primary-dark: #5C5A33;
 }
 
 @theme inline {
@@ -12,6 +13,7 @@
   --color-foreground: var(--foreground);
   --color-primary: var(--color-primary);
   --color-secondary: var(--color-secondary);
+  --color-primary-dark: var(--color-primary-dark);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-tangerine: var(--font-tangerine);

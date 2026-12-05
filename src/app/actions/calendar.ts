@@ -3,6 +3,7 @@
 import { revalidatePath } from 'next/cache';
 import { getSetting, updateSetting } from './settings';
 import { getAuthenticatedClient, UNAUTHORIZED_MESSAGE } from '@/utils/supabase/auth';
+import { LOGEMENT_INFO, parseLogement, type Logement } from '@/lib/logements';
 
 // Pas d'export : un fichier "use server" ne peut exporter que des fonctions async.
 const ICAL_SETTING_KEY = 'ical_url';
@@ -45,8 +46,8 @@ async function fetchBookedDates(url: string, revalidate: number | false): Promis
   return bookedDates;
 }
 
-export async function getBookedDates() {
-  const url = await getSetting(ICAL_SETTING_KEY);
+export async function getBookedDates(logement: Logement = 'laremise') {
+  const url = await getSetting(ICAL_SETTING_KEY, logement);
   if (!url) {
     return [];
   }
@@ -59,7 +60,7 @@ export async function getBookedDates() {
 }
 
 /** Enregistre le lien iCal depuis l'admin, après avoir vérifié qu'il renvoie bien un calendrier. */
-export async function updateIcalUrl(rawUrl: string): Promise<{ success?: true; count?: number; error?: string }> {
+export async function updateIcalUrl(rawUrl: string, logement: Logement = 'laremise'): Promise<{ success?: true; count?: number; error?: string }> {
   if (!(await getAuthenticatedClient())) {
     return { error: UNAUTHORIZED_MESSAGE };
   }
@@ -82,12 +83,13 @@ export async function updateIcalUrl(rawUrl: string): Promise<{ success?: true; c
     return { error: err instanceof Error ? err.message : 'Impossible de lire ce calendrier.' };
   }
 
-  const result = await updateSetting(ICAL_SETTING_KEY, url);
+  const l = parseLogement(logement);
+  const result = await updateSetting(ICAL_SETTING_KEY, url, l);
   if (result.error) {
     return { error: result.error };
   }
 
-  revalidatePath('/');
+  revalidatePath(LOGEMENT_INFO[l].path);
   revalidatePath('/admin');
   return { success: true, count };
 }

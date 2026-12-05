@@ -13,16 +13,19 @@ export interface Database {
         Row: {
           id: string
           nom: string
+          logement: string
           date_creation: string
         }
         Insert: {
           id?: string
           nom: string
+          logement?: string
           date_creation?: string
         }
         Update: {
           id?: string
           nom?: string
+          logement?: string
           date_creation?: string
         }
         Relationships: []
@@ -32,18 +35,21 @@ export interface Database {
           id: string
           key: string
           value: string
+          logement: string
           updated_at: string
         }
         Insert: {
           id?: string
           key: string
           value: string
+          logement?: string
           updated_at?: string
         }
         Update: {
           id?: string
           key?: string
           value?: string
+          logement?: string
           updated_at?: string
         }
         Relationships: []

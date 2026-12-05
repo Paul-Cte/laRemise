@@ -3,8 +3,9 @@
 import { useState, useTransition } from 'react';
 import { updateSetting } from '@/app/actions/settings';
 import { useRouter } from 'next/navigation';
+import type { Logement } from '@/lib/logements'
 
-export default function ContactSettingsForm({ phone, email }: { phone: string; email: string }) {
+export default function ContactSettingsForm({ phone, email, logement }: { phone: string; email: string; logement: Logement }) {
   const [currentPhone, setCurrentPhone] = useState(phone);
   const [currentEmail, setCurrentEmail] = useState(email);
   const [isPending, startTransition] = useTransition();
@@ -16,8 +17,8 @@ export default function ContactSettingsForm({ phone, email }: { phone: string; e
     setMessage('');
     
     startTransition(async () => {
-      await updateSetting('contact_phone', currentPhone);
-      await updateSetting('contact_email', currentEmail);
+      await updateSetting('contact_phone', currentPhone, logement);
+      await updateSetting('contact_email', currentEmail, logement);
       setMessage('Informations de contact enregistrées avec succès.');
       router.refresh();
     });

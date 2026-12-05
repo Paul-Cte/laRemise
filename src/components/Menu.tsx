@@ -3,8 +3,12 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import Title from './Title';
+import { LOGEMENT_INFO, type Logement } from '@/lib/logements';
 
-export default function Menu() {
+/** `logement` : hébergement affiché. Le logo prend son nom et un lien permet de passer à l'autre. */
+export default function Menu({ logement }: { logement?: Logement }) {
+  const current = logement ? LOGEMENT_INFO[logement] : null;
+  const other = logement ? LOGEMENT_INFO[logement === 'laremise' ? 'laroulotte' : 'laremise'] : null;
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -45,7 +49,7 @@ export default function Menu() {
               {/* Logo */}
               <div className="flex-shrink-0 flex items-center font-bold pointer-events-auto">
                 <Link href="/" className="text-xl leading-none">
-                  LA <br /> <span className="text-secondary">REMISE.</span>
+                  LA <br /> <span className="text-secondary">{current?.motCle ?? 'REMISE'}.</span>
                 </Link>
               </div>
               
@@ -63,6 +67,14 @@ export default function Menu() {
                 <Link href="#contact" className="hover:text-secondary transition-colors">
                   CONTACT
                 </Link>
+                {other && (
+                  <Link
+                    href={other.path}
+                    className="px-4 py-2 rounded-full border-2 border-primary text-primary hover:bg-primary hover:text-white transition-colors"
+                  >
+                    {other.nom.toUpperCase()} →
+                  </Link>
+                )}
                 <Link href="tel:+33672562464" className="text-white px-5 py-2 rounded-full bg-black hover:bg-gray-800 transition-colors ml-2">
                   06 72 56 24 64
                 </Link>
@@ -133,6 +145,16 @@ export default function Menu() {
                 06 72 56 24 64
               </Link>
             </div>
+
+            {other && (
+              <Link
+                href={other.path}
+                onClick={() => setIsOpen(false)}
+                className="mt-6 px-8 py-3 rounded-full border-2 border-primary text-primary font-bold text-lg hover:bg-primary hover:text-white transition-colors"
+              >
+                Voir {other.nom} →
+              </Link>
+            )}
         </div>
       </div>
     </>

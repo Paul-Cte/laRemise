@@ -3,18 +3,26 @@
 import { createClient } from '@/utils/supabase/server'
 import { getAuthenticatedClient, UNAUTHORIZED_MESSAGE } from '@/utils/supabase/auth'
 import { revalidatePath } from 'next/cache'
+import { LOGEMENT_INFO, parseLogement, type Logement } from '@/lib/logements'
 
-export async function getPhotos() {
+function revalidatePublicPages() {
+  revalidatePath(LOGEMENT_INFO.laremise.path)
+  revalidatePath(LOGEMENT_INFO.laroulotte.path)
+}
+
+export async function getPhotos(logement: Logement = 'laremise') {
   const supabase = await createClient()
-  // Fetch photos with category name
+  // Photos du logement, filtrées via leur catégorie
   const { data, error } = await supabase
     .from('photos')
     .select(`
       *,
-      categories (
-        nom
+      categories!inner (
+        nom,
+        logement
       )
     `)
+    .eq('categories.logement', parseLogement(logement))
     .order('date_creation', { ascending: false })
 
   if (error) {
@@ -76,7 +84,7 @@ export async function uploadPhoto(formData: FormData) {
   }
 
   revalidatePath('/admin')
-  revalidatePath('/')
+  revalidatePublicPages()
 }
 
 export async function deletePhoto(id: string, fileUrl: string) {
@@ -110,5 +118,5 @@ export async function deletePhoto(id: string, fileUrl: string) {
   }
 
   revalidatePath('/admin')
-  revalidatePath('/')
+  revalidatePublicPages()
 }

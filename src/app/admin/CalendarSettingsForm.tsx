@@ -3,8 +3,9 @@
 import { useState, useTransition } from 'react';
 import { updateIcalUrl } from '@/app/actions/calendar';
 import { useRouter } from 'next/navigation';
+import type { Logement } from '@/lib/logements'
 
-export default function CalendarSettingsForm({ icalUrl }: { icalUrl: string }) {
+export default function CalendarSettingsForm({ icalUrl, logement }: { icalUrl: string; logement: Logement }) {
   const [currentUrl, setCurrentUrl] = useState(icalUrl);
   const [isPending, startTransition] = useTransition();
   const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -15,7 +16,7 @@ export default function CalendarSettingsForm({ icalUrl }: { icalUrl: string }) {
     setMessage(null);
 
     startTransition(async () => {
-      const result = await updateIcalUrl(currentUrl);
+      const result = await updateIcalUrl(currentUrl, logement);
       if (result.error) {
         setMessage({ type: 'error', text: result.error });
         return;

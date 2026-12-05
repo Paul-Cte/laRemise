@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { updateSetting } from '@/app/actions/settings';
 import { useRouter } from 'next/navigation';
+import type { Logement } from '@/lib/logements'
 
 type TimelineItem = {
   time?: string;
@@ -13,7 +14,7 @@ type TimelineItem = {
   isEmpty?: boolean;
 };
 
-export default function TimelineSettingsForm({ timelineData }: { timelineData: TimelineItem[] }) {
+export default function TimelineSettingsForm({ timelineData, logement }: { timelineData: TimelineItem[]; logement: Logement }) {
   const [items, setItems] = useState<TimelineItem[]>(timelineData);
   const [isPending, startTransition] = useTransition();
   const [message, setMessage] = useState('');
@@ -30,7 +31,7 @@ export default function TimelineSettingsForm({ timelineData }: { timelineData: T
     setMessage('');
     
     startTransition(async () => {
-      await updateSetting('timeline_data', JSON.stringify(items));
+      await updateSetting('timeline_data', JSON.stringify(items), logement);
       setMessage('Frise chronologique enregistrée avec succès.');
       router.refresh();
     });

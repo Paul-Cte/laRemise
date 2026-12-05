@@ -4,6 +4,7 @@ import { useState, useTransition, useRef } from 'react';
 import { updateSetting } from '@/app/actions/settings';
 import { uploadImageToStorage } from '@/app/actions/upload';
 import { useRouter } from 'next/navigation';
+import type { Logement } from '@/lib/logements'
 
 type ActivityItem = {
   id: string;
@@ -12,7 +13,7 @@ type ActivityItem = {
   image: string;
 };
 
-export default function ActivitiesSettingsForm({ activitiesData }: { activitiesData: ActivityItem[] }) {
+export default function ActivitiesSettingsForm({ activitiesData, logement }: { activitiesData: ActivityItem[]; logement: Logement }) {
   const [activities, setActivities] = useState<ActivityItem[]>(activitiesData);
   const [isPending, startTransition] = useTransition();
   const [message, setMessage] = useState('');
@@ -51,7 +52,7 @@ export default function ActivitiesSettingsForm({ activitiesData }: { activitiesD
     setMessage('');
     
     startTransition(async () => {
-      await updateSetting('activities_data', JSON.stringify(activities));
+      await updateSetting('activities_data', JSON.stringify(activities), logement);
       setMessage('Activités enregistrées avec succès.');
       router.refresh();
     });

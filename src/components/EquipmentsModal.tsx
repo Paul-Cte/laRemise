@@ -2,13 +2,17 @@
 
 import React, { useEffect, useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import type { EquipementGroup } from '@/data/equipements';
 
 interface Props {
   isOpen: boolean;
   onClose: () => void;
+  groups: EquipementGroup[];
+  /** Libellé de l'en-tête, ex. « Équipements de La Roulotte » */
+  title: string;
 }
 
-export default function EquipmentsModal({ isOpen, onClose }: Props) {
+export default function EquipmentsModal({ isOpen, onClose, groups, title }: Props) {
   const [mounted, setMounted] = useState(false);
   const onCloseRef = useRef(onClose);
 
@@ -56,7 +60,7 @@ export default function EquipmentsModal({ isOpen, onClose }: Props) {
             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
         </button>
-        <span className="font-semibold text-gray-700 text-sm md:text-base">Équipements du gîte</span>
+        <span className="font-semibold text-gray-700 text-sm md:text-base">{title}</span>
         <div className="w-10" aria-hidden="true"></div>
       </div>
 
@@ -66,311 +70,24 @@ export default function EquipmentsModal({ isOpen, onClose }: Props) {
 
             {/* Conteneur Masonry pour les cartes */}
             <div className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-6">
-
-                {/* VUES */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920] flex items-center gap-2">
-                        <i className="fa-solid fa-mountain-sun"></i> Vues
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-panorama text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Vues panoramiques</span>
+                {groups.map((group) => (
+                    <div key={group.title} className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920] flex items-center gap-2">
+                            {group.icon && <i className={group.icon}></i>} {group.title}
                         </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-tree text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Vue sur le jardin</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-mountain text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Vue sur la montagne</span>
+                        <div className="p-5 flex flex-col gap-5">
+                            {group.items.map((item) => (
+                                <div key={item.label} className={`flex items-start gap-4 ${item.unavailable ? 'text-gray-400' : ''}`}>
+                                    <i className={`${item.icon} ${item.unavailable ? 'text-gray-400' : 'text-[#5C5A33]'} mt-1 text-lg w-6 text-center`}></i>
+                                    <div className="flex flex-col">
+                                        <span className={`text-sm font-medium ${item.unavailable ? 'line-through' : ''}`}>{item.label}</span>
+                                        {item.detail && <span className="text-xs text-gray-500 mt-1">{item.detail}</span>}
+                                    </div>
+                                </div>
+                            ))}
                         </div>
                     </div>
-                </div>
-
-                {/* SALLE DE BAIN */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Salle de bain
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-sink text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Salle de bain</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-bath text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Baignoire</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-wind text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Sèche-cheveux</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-spray-can text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Produits de nettoyage</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-faucet-drip text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Eau chaude</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* CHAMBRE ET LINGE */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Chambre et linge
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-jug-detergent text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <div className="flex flex-col">
-                                <span className="text-sm font-medium">Lave-linge (Gratuit)</span>
-                                <span className="text-xs text-gray-500 mt-1">dans le logement</span>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-shirt text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Cintres</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-bed text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Linge de lit</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-mattress-pillow text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Oreillers et couvertures supplémentaires</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-person-through-window text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Stores occultants</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-shirt text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Fer à repasser</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* DIVERTISSEMENT */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Divertissement
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-tv text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Télévision</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-volume-high text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Système audio</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-book-open text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Livres et de quoi lire</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* FAMILLE */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Famille
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-baby text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Lit pour bébé</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-baby-carriage text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Lit parapluie</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-puzzle-piece text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Livres et jouets pour enfants</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-chair text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Chaise haute</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* CHAUFFAGE ET CLIMATISATION */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Chauffage et climatisation
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-snowflake text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Climatisation</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-temperature-arrow-up text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Chauffage</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* SÉCURITÉ À LA MAISON */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Sécurité à la maison
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-shield-halved text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Détecteur de fumée</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-shield text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Détecteur de monoxyde de carbone</span>
-                        </div>
-                    </div>
-                </div>
-                
-                {/* INTERNET ET BUREAU */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Internet et bureau
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-wifi text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Wifi</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* CUISINE ET SALLE À MANGER */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Cuisine et salle à manger
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-kitchen-set text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <div className="flex flex-col">
-                                <span className="text-sm font-medium">Cuisine</span>
-                                <span className="text-xs text-gray-500 mt-1">Espace où les voyageurs peuvent cuisiner</span>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-regular fa-snowflake text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Réfrigérateur</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-microwave text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Four à micro-ondes</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-pan-frying text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Casseroles et poêles, huile, sel et poivre</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-utensils text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Vaisselle et couverts</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* CARACTÉRISTIQUES DE L'EMPLACEMENT */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Caractéristiques de l'emplacement
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-person-skiing text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <div className="flex flex-col">
-                                <span className="text-sm font-medium">Au pied des pistes</span>
-                                <span className="text-xs text-gray-500 mt-1">Les voyageurs peuvent accéder aux remontées mécaniques sans conduire ni prendre de transport payant</span>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-door-open text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <div className="flex flex-col">
-                                <span className="text-sm font-medium">Entrée privée</span>
-                                <span className="text-xs text-gray-500 mt-1">Entrée par une rue différente ou un immeuble séparé</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* EXTÉRIEUR */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Extérieur
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-tree text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <div className="flex flex-col">
-                                <span className="text-sm font-medium">Arrière-cour privée - Clôture partielle</span>
-                                <span className="text-xs text-gray-500 mt-1">Un espace ouvert du logement généralement recouvert d'herbe</span>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-fire text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Brasero</span>
-                        </div>
-                    </div>
-                </div>
-
-                {/* PARKING ET INSTALLATIONS */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Parking et installations
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-car text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <span className="text-sm font-medium">Stationnement gratuit sur place</span>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-house text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <div className="flex flex-col">
-                                <span className="text-sm font-medium">Logement de plain-pied</span>
-                                <span className="text-xs text-gray-500 mt-1">Pas d'escaliers dans le logement</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* SERVICES */}
-                <div className="break-inside-avoid mb-6 bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                    <div className="bg-[#F3F0E6] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#3A3920]">
-                        Services
-                    </div>
-                    <div className="p-5 flex flex-col gap-5">
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-paw text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <div className="flex flex-col">
-                                <span className="text-sm font-medium">Animaux acceptés</span>
-                                <span className="text-xs text-gray-500 mt-1">Les animaux d'assistance sont toujours autorisés</span>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-regular fa-calendar-days text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <div className="flex flex-col">
-                                <span className="text-sm font-medium">Séjours longue durée autorisés</span>
-                                <span className="text-xs text-gray-500 mt-1">Séjours de 28 jours ou plus autorisés</span>
-                            </div>
-                        </div>
-                        <div className="flex items-start gap-4">
-                            <i className="fa-solid fa-lock text-[#5C5A33] mt-1 text-lg w-6 text-center"></i>
-                            <div className="flex flex-col">
-                                <span className="text-sm font-medium">Arrivée autonome</span>
-                                <span className="text-xs text-gray-500 mt-1">Boîte à clé sécurisée</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
+                ))}
             </div>
         </div>
       </div>

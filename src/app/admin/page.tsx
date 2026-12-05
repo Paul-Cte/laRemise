@@ -11,21 +11,25 @@ import ActivitiesSettingsForm from './ActivitiesSettingsForm'
 import TimelineSettingsForm from './TimelineSettingsForm'
 import CalendarSettingsForm from './CalendarSettingsForm'
 import Link from 'next/link'
+import { LOGEMENTS, LOGEMENT_INFO, parseLogement } from '@/lib/logements'
 
-export default async function AdminDashboard(props: { searchParams: Promise<{ tab?: string }> }) {
+export default async function AdminDashboard(props: { searchParams: Promise<{ tab?: string; logement?: string }> }) {
   const searchParams = await props.searchParams;
   const currentTab = searchParams.tab || 'accueil';
+  // Logement en cours d'édition : chaque logement a ses propres photos, catégories et textes
+  const logement = parseLogement(searchParams.logement);
+  const logementInfo = LOGEMENT_INFO[logement];
 
-  const categories = await getCategories()
-  const photos = await getPhotos()
+  const categories = await getCategories(logement)
+  const photos = await getPhotos(logement)
   
   // Settings
-  const heroImage = await getSetting('hero_image')
-  const contactPhone = await getSetting('contact_phone') || ''
-  const contactEmail = await getSetting('contact_email') || ''
-  const icalUrl = await getSetting('ical_url') || ''
+  const heroImage = await getSetting('hero_image', logement)
+  const contactPhone = await getSetting('contact_phone', logement) || ''
+  const contactEmail = await getSetting('contact_email', logement) || ''
+  const icalUrl = await getSetting('ical_url', logement) || ''
   
-  const activitiesDataRaw = await getSetting('activities_data')
+  const activitiesDataRaw = await getSetting('activities_data', logement)
   let activitiesData = [
     { id: 'montmaur', title: 'Le chateau de Montmaur', description: "Les voyageurs aiment l'emplacement pittoresque de ce logement.", image: 'https://images.unsplash.com/photo-1549880338-65dd4bd07928?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80' },
     { id: 'ferme', title: 'La ferme laitière', description: "Venez découvrir la traite des vaches et notre production locale dans une ambiance familiale.", image: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?ixlib=rb-4.0.3&auto=format&fit=crop&w=1600&q=80' },
@@ -43,7 +47,7 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
     }
   }
 
-  const timelineDataRaw = await getSetting('timeline_data')
+  const timelineDataRaw = await getSetting('timeline_data', logement)
   let timelineData = [
     { time: '5 min', description: 'Randonnée qui part du pied du pic de Bure', position: 'top' as const, color: 'bg-white', hasBorder: true },
     { time: '7 min', description: 'La petite promenade pleine de surprise', position: 'bottom' as const, color: 'bg-primary', hasBorder: false },
@@ -77,10 +81,10 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
       <header className="sticky top-0 z-50 backdrop-blur-xl bg-white/70 border-b border-white/50 shadow-sm px-6 py-4 flex justify-between items-center transition-all">
         <div className="flex items-center gap-3">
           <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-[#7B7947] to-[#CBC3A2] flex items-center justify-center shadow-md">
-            <span className="text-white font-bold text-xl leading-none">R</span>
+            <span className="text-white font-bold text-xl leading-none">B</span>
           </div>
           <div>
-            <h1 className="text-xl font-extrabold tracking-tight text-gray-800">La Remise</h1>
+            <h1 className="text-xl font-extrabold tracking-tight text-gray-800">Ferme de la Beoux</h1>
             <p className="text-xs font-semibold text-[#7B7947] tracking-widest uppercase">Admin Dashboard</p>
           </div>
         </div>
@@ -98,13 +102,37 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
       </header>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+
+        {/* Choix du logement à modifier */}
+        <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-4">
+          <span className="text-sm font-semibold text-gray-500">Logement à modifier :</span>
+          <div className="flex gap-2 bg-white p-1.5 rounded-full shadow-sm border border-gray-100 w-fit">
+            {LOGEMENTS.map((l) => (
+              <Link
+                key={l}
+                href={`/admin?logement=${l}&tab=${currentTab}`}
+                className={`py-2 px-5 rounded-full text-sm font-bold transition-all duration-300 ${logement === l ? 'bg-[#7B7947] text-white shadow-sm' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}`}
+              >
+                {LOGEMENT_INFO[l].nom}
+              </Link>
+            ))}
+          </div>
+          <a
+            href={logementInfo.path}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-semibold text-[#7B7947] hover:underline sm:ml-auto"
+          >
+            Voir la page {logementInfo.nom} ↗
+          </a>
+        </div>
         
         {/* Navigation Tabs */}
         <div className="flex space-x-2 bg-white p-2 rounded-2xl shadow-sm border border-gray-100 mb-8 overflow-x-auto">
           {tabs.map((tab) => (
             <Link 
               key={tab.id}
-              href={`/admin?tab=${tab.id}`}
+              href={`/admin?logement=${logement}&tab=${tab.id}`}
               className={`flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-bold transition-all duration-300 ${currentTab === tab.id ? 'bg-[#CBC3A2] text-gray-900 shadow-sm' : 'text-gray-500 hover:bg-gray-50 hover:text-gray-700'}`}
             >
               <span className="text-lg">{tab.icon}</span>
@@ -127,7 +155,7 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
                   </svg>
                   Informations de Contact
                 </h2>
-                <ContactSettingsForm phone={contactPhone} email={contactEmail} />
+                <ContactSettingsForm key={logement} logement={logement} phone={contactPhone} email={contactEmail} />
               </section>
 
               {/* Gestion Image de Fond Hero */}
@@ -138,7 +166,7 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
                   </svg>
                   Image Principale (Haut de page)
                 </h2>
-                <HeroSettingsForm currentImage={heroImage || ''} />
+                <HeroSettingsForm key={logement} logement={logement} currentImage={heroImage || ''} />
               </section>
             </div>
           )}
@@ -154,7 +182,7 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
                   </svg>
                   Calendrier des réservations
                 </h2>
-                <CalendarSettingsForm icalUrl={icalUrl} />
+                <CalendarSettingsForm key={logement} logement={logement} icalUrl={icalUrl} />
               </section>
             </div>
           )}
@@ -169,7 +197,7 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
                   </svg>
                   Les 3 Activités (Images + Textes)
                 </h2>
-                <ActivitiesSettingsForm activitiesData={activitiesData} />
+                <ActivitiesSettingsForm key={logement} logement={logement} activitiesData={activitiesData} />
               </section>
 
               <section className="bg-white rounded-3xl p-8 shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-gray-100 hover:shadow-[0_8px_30px_rgb(123,121,71,0.1)] transition-shadow duration-500">
@@ -179,7 +207,7 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
                   </svg>
                   Frise Chronologique
                 </h2>
-                <TimelineSettingsForm timelineData={timelineData} />
+                <TimelineSettingsForm key={logement} logement={logement} timelineData={timelineData} />
               </section>
             </div>
           )}
@@ -198,7 +226,7 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
                     </svg>
                     Ajouter une photo
                   </h2>
-                  <UploadForm categories={categories} />
+                  <UploadForm key={logement} categories={categories} />
                 </section>
 
                 {/* Gestion des Catégories Premium */}
@@ -211,6 +239,7 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
                     Catégories
                   </h2>
                   <form action={createCategory} className="flex gap-2 mb-6">
+                    <input type="hidden" name="logement" value={logement} />
                     <input 
                       type="text" 
                       name="nom" 
@@ -252,7 +281,7 @@ export default async function AdminDashboard(props: { searchParams: Promise<{ ta
           {/* Colonne Droite : Galerie */}
           <div className="lg:col-span-8 flex flex-col gap-8">
             {/* Galerie d'images */}
-            <AdminGallery photos={photos} categories={categories} />
+            <AdminGallery key={logement} photos={photos} categories={categories} />
           </div>
 
         </div>

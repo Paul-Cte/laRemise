@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 
-export default function Presentation() {
+/** `cards` : les 6 textes des bulles, dans l'ordre de la grille (voir src/data/presentation.ts). */
+export default function Presentation({ cards }: { cards: string[][] }) {
     const containerRef = useRef<HTMLDivElement>(null);
     const pathRef = useRef<SVGPathElement>(null);
     const [scrollProgress, setScrollProgress] = useState(0);
@@ -74,11 +75,11 @@ export default function Presentation() {
                     <div className="flex flex-col md:flex-row gap-6 items-stretch">
                         {/* Carte 1 */}
                         <div className="w-full md:w-5/12 bg-[#DDD7BE] border-[3px] border-[#7B7947] rounded-[2.5rem] p-6 md:p-8 flex items-center justify-center text-center text-gray-900 font-medium text-lg leading-relaxed shadow-sm transition-transform hover:scale-[1.02]">
-                            Ancienne grange<br/>complètement rénovée<br/>de 120m²
+                            <CardText lines={cards[0]} />
                         </div>
                         {/* Carte 2 */}
                         <div className="w-full md:w-7/12 bg-white border-[3px] border-[#7B7947] rounded-[2.5rem] p-6 md:p-8 flex items-center justify-center text-center text-gray-900 font-medium text-lg leading-relaxed shadow-sm transition-transform hover:scale-[1.02]">
-                            Au pied du Dévoluy, à 15 min des pistes<br/>de ski et 10 min de Veynes (tous<br/>commerces et supermarchés, Plan d'eau<br/>riche en activités, restaurants...)
+                            <CardText lines={cards[1]} />
                         </div>
                     </div>
 
@@ -86,11 +87,11 @@ export default function Presentation() {
                     <div className="flex flex-col md:flex-row gap-6 items-stretch">
                         {/* Carte 3 */}
                         <div className="w-full md:w-7/12 bg-primary-dark border-[3px] border-[#B5AD88] rounded-[2.5rem] p-6 md:p-8 flex items-center justify-center text-center text-white font-medium text-lg leading-relaxed shadow-sm transition-transform hover:scale-[1.02]">
-                            Un jardin clos, des jeux pour enfants, terrasse<br/>ombragée, barbecue vous attendent pour<br/>vous reposer au calme, profiter de bons<br/>moments en famille ou avec vos amis.
+                            <CardText lines={cards[2]} />
                         </div>
                         {/* Carte 4 */}
                         <div className="w-full md:w-5/12 bg-[#DDD7BE] border-[3px] border-[#7B7947] rounded-[2.5rem] p-6 md:p-8 flex items-center justify-center text-center text-gray-900 font-medium text-lg leading-relaxed shadow-sm transition-transform hover:scale-[1.02]">
-                            Maison fraîche l'été et<br/>chaleureuse l'hiver avec son<br/>chauffage au sol.
+                            <CardText lines={cards[3]} />
                         </div>
                     </div>
 
@@ -98,16 +99,30 @@ export default function Presentation() {
                     <div className="flex flex-col md:flex-row gap-6 items-stretch">
                         {/* Carte 5 */}
                         <div className="w-full md:w-4/12 bg-white border-[3px] border-[#7B7947] rounded-[3rem] py-8 px-6 flex items-center justify-center text-center text-gray-900 font-medium text-lg leading-relaxed shadow-sm transition-transform hover:scale-[1.02]">
-                            Borne de recharge<br/>électrique.
+                            <CardText lines={cards[4]} />
                         </div>
                         {/* Carte 6 */}
                         <div className="w-full md:w-8/12 bg-[#DDD7BE] border-[3px] border-[#7B7947] rounded-[2.5rem] p-6 md:p-8 flex items-center justify-center text-center text-gray-900 font-medium text-lg leading-relaxed shadow-sm transition-transform hover:scale-[1.02]">
-                            Cuisine équipée, 3 chambres (6 couchages),<br/>mezzanine avec coin détente et TV, grande<br/>salle de bain (douche à l'italienne, double<br/>vasque) et 2 WC indépendants.
+                            <CardText lines={cards[5]} />
                         </div>
                     </div>
 
                 </div>
             </div>
         </div>
+    );
+}
+
+/** Affiche les lignes d'une bulle séparées par des retours à la ligne. */
+function CardText({ lines = [] }: { lines?: string[] }) {
+    return (
+        <span>
+            {lines.map((line, i) => (
+                <Fragment key={i}>
+                    {i > 0 && <br />}
+                    {line}
+                </Fragment>
+            ))}
+        </span>
     );
 }

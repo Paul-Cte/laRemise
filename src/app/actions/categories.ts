@@ -3,12 +3,14 @@
 import { createClient } from '@/utils/supabase/server'
 import { getAuthenticatedClient, UNAUTHORIZED_MESSAGE } from '@/utils/supabase/auth'
 import { revalidatePath } from 'next/cache'
+import { LOGEMENT_INFO, parseLogement, type Logement } from '@/lib/logements'
 
-export async function getCategories() {
+export async function getCategories(logement: Logement = 'laremise') {
   const supabase = await createClient()
   const { data, error } = await supabase
     .from('categories')
     .select('*')
+    .eq('logement', parseLogement(logement))
     .order('date_creation', { ascending: false })
 
   if (error) {
@@ -21,6 +23,7 @@ export async function getCategories() {
 
 export async function createCategory(formData: FormData) {
   const nom = formData.get('nom') as string
+  const logement = parseLogement(formData.get('logement'))
   if (!nom) {
     throw new Error('Le nom de la catégorie est requis')
   }
@@ -29,7 +32,7 @@ export async function createCategory(formData: FormData) {
   if (!supabase) {
     throw new Error(UNAUTHORIZED_MESSAGE)
   }
-  const { error } = await supabase.from('categories').insert({ nom })
+  const { error } = await supabase.from('categories').insert({ nom, logement })
 
   if (error) {
     console.error('Error creating category:', error)
@@ -37,6 +40,7 @@ export async function createCategory(formData: FormData) {
   }
 
   revalidatePath('/admin')
+  revalidatePath(LOGEMENT_INFO[logement].path)
 }
 
 export async function deleteCategory(id: string) {
@@ -86,4 +90,6 @@ export async function deleteCategory(id: string) {
   }
 
   revalidatePath('/admin')
+  revalidatePath(LOGEMENT_INFO.laremise.path)
+  revalidatePath(LOGEMENT_INFO.laroulotte.path)
 }

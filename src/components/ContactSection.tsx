@@ -2,11 +2,12 @@ import React from 'react';
 import Calendar from './Calendar';
 import { getBookedDates } from '@/app/actions/calendar';
 import { getSetting } from '@/app/actions/settings';
+import type { Logement } from '@/lib/logements';
 
-export default async function ContactSection() {
-  const bookedDates = await getBookedDates();
-  const contactPhone = await getSetting('contact_phone') || '+33 6 72 56 24 64';
-  const contactEmail = await getSetting('contact_email') || 'cindy@gmail.com';
+export default async function ContactSection({ logement }: { logement: Logement }) {
+  const bookedDates = await getBookedDates(logement);
+  const contactPhone = await getSetting('contact_phone', logement) || '+33 6 72 56 24 64';
+  const contactEmail = await getSetting('contact_email', logement) || 'cindy@gmail.com';
 
   return (
     <div className="w-full bg-background flex flex-col items-center justify-center py-8 font-sans mt-4 mb-8">

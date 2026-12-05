@@ -4,8 +4,9 @@ import { useState } from 'react'
 import { updateSetting } from '@/app/actions/settings'
 import { uploadImageToStorage } from '@/app/actions/upload'
 import { useRouter } from 'next/navigation'
+import type { Logement } from '@/lib/logements'
 
-export default function HeroSettingsForm({ currentImage }: { currentImage: string }) {
+export default function HeroSettingsForm({ currentImage, logement }: { currentImage: string; logement: Logement }) {
   const [url, setUrl] = useState(currentImage)
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
@@ -36,7 +37,7 @@ export default function HeroSettingsForm({ currentImage }: { currentImage: strin
     setLoading(true)
     setMessage('')
     
-    const result = await updateSetting('hero_image', url)
+    const result = await updateSetting('hero_image', url, logement)
     
     if (result.error) {
       setMessage('Erreur: ' + result.error)

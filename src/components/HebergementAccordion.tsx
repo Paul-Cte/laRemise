@@ -235,11 +235,15 @@ const Carousel = ({ photos }: { photos: Photo[] }) => {
 interface Props {
   categories: Category[];
   photos: Photo[];
+  /** Contenu de la modale « Ce que propose ce logement » */
+  equipements: EquipementGroup[];
+  equipementsTitle: string;
 }
 
 import EquipmentsModal from './EquipmentsModal';
+import type { EquipementGroup } from '@/data/equipements';
 
-export default function HebergementAccordion({ categories, photos }: Props) {
+export default function HebergementAccordion({ categories, photos, equipements, equipementsTitle }: Props) {
   // State to track which accordion section is open. Default to the first category if it exists.
   const [openSection, setOpenSection] = useState<string | null>(categories.length > 0 ? categories[0].id : null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -277,7 +281,12 @@ export default function HebergementAccordion({ categories, photos }: Props) {
         </button>
       </div>
 
-      <EquipmentsModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <EquipmentsModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        groups={equipements}
+        title={equipementsTitle}
+      />
     </div>
   );
 }

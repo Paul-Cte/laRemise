@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import LogementPage from '@/components/LogementPage'
+import { SITE_URL } from '@/lib/site'
 
 export const revalidate = 60 // Revalidate cache every 60 seconds
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://fermedelabeoux.fr'
+const siteUrl = SITE_URL
 
 export const metadata: Metadata = {
   title: { absolute: 'Gîte La Remise | Location de vacances à Montmaur, Hautes-Alpes' },
